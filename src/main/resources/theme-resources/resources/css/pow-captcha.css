@@ -1,0 +1,101 @@
+.kc-pow-captcha-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    border: 1px solid #d2d2d2;
+    border-radius: 6px;
+    background-color: #f9f9f9;
+    font-family: inherit;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.kc-pow-captcha-box[data-state="solving"] {
+    border-color: #0066cc;
+    background-color: #f0f6ff;
+}
+
+.kc-pow-captcha-box[data-state="solved"] {
+    border-color: #3e8635;
+    background-color: #f3faf2;
+}
+
+.kc-pow-captcha-box[data-state="error"] {
+    border-color: #c9190b;
+    background-color: #fdf2f2;
+}
+
+.kc-pow-captcha-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.kc-pow-captcha-trigger {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #8a8d90;
+    border-radius: 4px;
+    background: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+    transition: border-color 0.2s ease;
+}
+
+.kc-pow-captcha-trigger:hover:not(:disabled) {
+    border-color: #0066cc;
+}
+
+.kc-pow-captcha-trigger:disabled {
+    cursor: default;
+}
+
+.kc-pow-captcha-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #d2d2d2;
+    border-top-color: #0066cc;
+    border-radius: 50%;
+    animation: kc-pow-spin 0.7s linear infinite;
+}
+
+.kc-pow-captcha-check {
+    color: #3e8635;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.kc-pow-captcha-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #151515;
+}
+
+.kc-pow-captcha-meta {
+    font-size: 11px;
+    color: #6a6e73;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.kc-pow-captcha-noscript {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-radius: 4px;
+    background-color: #fdf2f2;
+    color: #a30000;
+    font-size: 13px;
+}
+
+@keyframes kc-pow-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
