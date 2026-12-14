@@ -221,11 +221,32 @@ if (result.isValid()) {
 
 ---
 
-## 3. Uso Direto pelo Admin Console (Sem Escrever Código)
+## 3. Uso Direto pelo Fluxo no Admin Console (Sem Importar Nada em Outra SPI)
 
-Além de ser chamado por outras SPIs, o JAR já registra dois providers prontos para uso nos fluxos do Keycloak:
+Esta é a forma mais simples e desacoplada: **você não precisa adicionar nenhuma dependência no `pom.xml` e nem alterar uma linha de código** nas suas outras SPIs. O próprio motor de fluxos do Keycloak chama o CAPTCHA antes do seu Authenticator.
 
-1. **Authentication -> Flows -> Browser (ou outro fluxo)**:
-   - Adicione o execution **`Proof-of-Work CAPTCHA (SHA-256)`** como **Required** (pode ficar antes do *Username Password Form* para barrar bots antes mesmo de consultar usuário/senha).
-2. **Authentication -> Flows -> Registration**:
-   - Dentro de *Registration Form*, adicione **`Proof-of-Work CAPTCHA (Form Action)`** como **Required**.
+### 3.1. Protegendo qualquer Authenticator no fluxo de Login (ex: `Browser` ou fluxo customizado)
+
+1. Garanta que os JARs estejam na pasta `providers/` do Keycloak (ex: `keycloak-pow-captcha.jar` + o JAR do seu Authenticator).
+2. No **Keycloak Admin Console**, acesse **Authentication -> Flows**.
+3. Abra o fluxo desejado (ou duplique o fluxo `Browser`).
+4. Clique em **Add execution** e adicione **`Proof-of-Work CAPTCHA (SHA-256)`**.
+5. Marque-o como **Required** e arraste-o para **antes** do seu Authenticator (ou antes do *Username Password Form*):
+   ```text
+   1. Proof-of-Work CAPTCHA (SHA-256)   [Required]
+   2. Seu Authenticator / LDAP / Forms   [Required]
+   ```
+6. *(Opcional)* Clique no ícone de engrenagem (**Config**) do **`Proof-of-Work CAPTCHA (SHA-256)`** para ajustar:
+   - **PoW Difficulty (`maxNumber`)**: padrão `50000` (~100–250ms no navegador). Aumente para `250000`–`500000` se quiser mais proteção contra bots.
+   - **Challenge TTL (seconds)**: tempo de validade do desafio (padrão `300`).
+   - **Verification Mode**:
+     - `AUTO`: resolve em segundo plano automaticamente ao abrir a página (invisível).
+     - `CHECKBOX`: exibe a caixa *"Não sou um robô"* aguardando o clique do usuário.
+   - **Auto-submit on solve**: `true` avança automaticamente após resolver; `false` aguarda o clique em *Continuar*.
+
+> Com isso, qualquer tentativa sem Proof-of-Work válido é barrada antes mesmo de o Keycloak executar o seu Authenticator (ou consultar LDAP/banco de dados).
+
+### 3.2. Protegendo o fluxo de Registro (`Registration`)
+
+1. Em **Authentication -> Flows -> Registration**, dentro de **Registration Form**, clique em **Add execution**.
+2. Adicione **`Proof-of-Work CAPTCHA (Form Action)`** e marque como **Required**.
