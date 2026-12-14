@@ -13,28 +13,25 @@
     <link rel="stylesheet" href="${url.resourcesPath}/css/pow-captcha.css" />
 
     <div class="kc-pow-captcha-widget"
-         data-challenge="${challengeJson?html}"
-         data-mode="${mode?html}"
+         data-challenge="${challengeJson}"
+         data-mode="${mode}"
          data-auto-submit="${autoSubmit?c}"
-         data-msg-prompt="${msg('powCaptchaCheckboxLabel')?html}"
-         data-msg-solving="${msg('powCaptchaSolving')?html}"
-         data-msg-solved="${msg('powCaptchaSolved')?html}"
-         data-msg-error="${msg('powCaptchaError')?html}">
+         data-msg-prompt="${msg('powCaptchaCheckboxLabel')}"
+         data-msg-solving="${msg('powCaptchaSolving')}"
+         data-msg-solved="${msg('powCaptchaSolved')}"
+         data-msg-error="${msg('powCaptchaError')}">
 
         <input type="hidden"
                class="kc-pow-captcha-input"
-               name="${fieldName?html}"
+               name="${fieldName}"
                value="" />
 
         <div class="kc-pow-captcha-box" data-state="idle">
             <div class="kc-pow-captcha-left">
                 <button type="button"
                         class="kc-pow-captcha-trigger"
-                        aria-label="${msg('powCaptchaCheckboxLabel')?html}"></button>
+                        aria-label="${msg('powCaptchaCheckboxLabel')}"></button>
                 <span class="kc-pow-captcha-label">${msg("powCaptchaSolving")}</span>
-            </div>
-            <div class="kc-pow-captcha-meta">
-                <span>${msg("powCaptchaProtectedBy")}</span>
             </div>
         </div>
 
